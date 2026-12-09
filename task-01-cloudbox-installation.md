@@ -4,29 +4,32 @@
 
 CloudBox CLI is a tool for working with cloud files. 
 
-## Prerequisites
+This guide is written for the CLI 1.4.0 version.
 
-CLI version - 1.4.0.
+## Prerequisites
 
 Supported operating systems: Windows, macOS, Linux.
 
-CloudBox CLI supports all file types. Maximum file size - 100MB.
-
 ## Installation
 
-**First**, install Python. Python 3.10 or later is required. Download Python from the [official website.](https://www.python.org/downloads/)
+1. install Python. Python 3.10 or later is required. Download Python from the [official website.](https://www.python.org/downloads/)
 
-**Second**, install CloudBox using the command:
+2. If your Python version lower than 3.10, you must update Python.
+
+3. Since the guide is prepared for the 1.4.0 version only, we cannot guarantee, that all described commands run correctly in other versions. So, please install CloudBox using the command below:
 
 ```bash
-pip install cloudbox-cli
+pip install cloudbox-cli==1.4.0
 ```
 
-To  check whether the installation was successfull, run the command:
+To check whether the installation was successfull, run the command:
 
 ```bash
 cloudbox --version
 ```
+
+TODO Describe what to do if your version is newer.
+> Question for the developer. What to do if your version is newer then 1.4.0?.
 
 Expected result:
 
@@ -36,9 +39,7 @@ CloudBox CLI 1.4.0
 
 If the `cloudbox` command was not found, you must check whether the `PATH` environment variable contains the installed Python scripts directory.
 
-If the Python version lower than 3.10, you must update Python.
-
-To use, run:
+Command without arguments displays information about the service and the list of the commands:
 
 ```bash
 cloudbox
@@ -46,21 +47,54 @@ cloudbox
 
 ## Configuration
 
-Before uploading files, you need to configure your account.
+Before uploading files, you need to configure authentication.
 
-**Step 1.** Get the token: 
+1. Get the token: 
 
 `CloudBox Dashboard → Settings → API Tokens`
 
-**Step 2.** You can store an API token locally. To do this, run the `cloudbox config --token` command. It does no change a cloud account options.
+Token is stored in the local configuration file `cloudbox upload /home/user/Documents/report.pdf`. It is unencrypted.
 
-**Step 4.** To configure the CLI, run the following command:
+2. You can store an API token locally. To do this, run the `cloudbox config --token` command. It does no change a cloud account options.
+
+> Question for the developer. What does this command do? Is this command really saves the token locally? Looks like user needs to enter it in the CLI interface. 
+
+3. To configure the CLI, you should use use the interactive input:
+
+```bash
+cloudbox config
+```
+
+After running the last command, the program shows the invitation to input:
+
+```bash
+Enter your API token:
+```
+
+During the input, symbols are not displayed on the screen.
+
+One additional option is running the following command:
 
 ```bash
 cloudbox config --token YOUR_TOKEN
 ```
 
-Expected result:
+Here, `YOUR_TOKEN` in the token that you need to type. It is a less safely way, because you transfer a confidential data without appropriate encrypting.
+
+## Token security
+
+There are 3 different risks:
+
+| Risk | Why it is unsafe |
+|:-|-:|
+|Command history | Token can be saved in the shell history during transferring through the command argument|
+|Local storage | Token is stored without encryption|
+|Compromise | If somebody has access to your token, you need dismiss it.|
+
+You can dismiss the compromised token and create a new one: CloudBox Dashboard → Settings → API Tokens.
+
+
+4. Expected result after entering the token:
 
 ```bash
 Configuration saved.
@@ -68,10 +102,26 @@ Configuration saved.
 
 ## Uploading files
 
+CloudBox CLI supports all file types. Maximum file size - 100MB.
+
 To upload a file, use the `cloudbox upload` command. For example:
 
 ```bash
 cloudbox upload file.txt
+```
+
+In this example:
+
+1. `file.txt` is a name of an uploading file.
+2. You must specify the file path. CLU supports absolute and relative paths. The relative paths is counted from the current directory. For example, if you file lays in the `Projects` directory, you can use options like these:
+|Command|Which file will be uploaded|
+|:-|-:|
+|cloudbox upload file.txt|File from the current directory|
+|cloudbox upload ../Documents/report.pdf|File from the `Documents` directory|
+|cloudbox upload /home/user/Documents/report.pdf|File on the absolute path|
+3. If the path includes spaces, put it in quotes, for example:
+```bash
+cloudbox upload "/home/user/My Documents/report.pdf"
 ```
 
 After successfully uploading CLI displays:
@@ -86,28 +136,23 @@ You can see uploaded file in the File section of the CloudBox manage panel.
 
 If something doesn't work, try reinstalling the application or contact support.
 
-| Error message | Reason |
-|:-|-:|
-|Invalid token | API token is invalid|
-|File not found |	Specified file does not found|
-|File size exceeds 100 MB | Max file size is exceed|
+| Error message | Reason | What you can do to solve the problem |
+|:-|:-:|-:|
+| Invalid token | API token is invalid | Create a new token in the Cloudbox control panel and configure CLI one more time. |
+| File not found |	Specified file does not found | Check the path to the file according the Uploading file section. |
+| File size exceeds 100 MB | Max file size is exceed | Try to compress the file, divide it by parts or chose another file. |
+| The `Cloudbox` command does not found || Check the path |
+| The Python version is unsupported || Update the Python | 
 
 
 ---
 
 # Questions for the Developer
 
-- Can i use other ways to authorize?
-- Are there any specifics of token storage?
-- Can i use safely way to get the token beside the transfer it command line?
+I leave the questions exactly right below the places i didn't understand properly.
 
 ---
 
 # Editorial Decisions
 
-I would like to make our documentation more specific. To do this, i made several things:
-- Deleted speaking-style phrases that do not have practical usage.
-- Added *TODO* comments to fill the gaps of instructions.
-- Separated fuzzy instructions for the steps.
-
-Now i will be waiting answers on my questions for continuing the work.
+- Changed information between
