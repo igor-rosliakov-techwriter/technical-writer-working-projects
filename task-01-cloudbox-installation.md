@@ -10,13 +10,15 @@ This guide is written for the CLI 1.4.0 version.
 
 Supported operating systems: Windows, macOS, Linux.
 
+Python 3.10 or later is required. 
+
 ## Installation
 
-1. install Python. Python 3.10 or later is required. Download Python from the [official website](https://www.python.org/downloads/).
+1. Install Python. Download Python from the [official website](https://www.python.org/downloads/).
 
 2. If your Python version is lower than 3.10, you must update Python.
 
-3. Since the guide is prepared for the 1.4.0 version only, we cannot guarantee, that all described commands run correctly in other versions. So, please install CloudBox using the command below:
+Since the guide is prepared for the 1.4.0 version only, we cannot guarantee, that all described commands run correctly in other versions. So, please install CloudBox using the command below:
 
 ```bash
 pip install cloudbox-cli==1.4.0
@@ -53,7 +55,7 @@ Before uploading files, you need to configure authentication.
 
 `CloudBox Dashboard → Settings → API Tokens`
 
-Token is stored in the local configuration file `cloudbox upload /home/user/Documents/report.pdf`. It is unencrypted.
+Token is stored in the local configuration file `~/.cloudbox/config.json`. It is unencrypted.
 
 2. You can store an API token locally. To do this, run the `cloudbox config --token` command. It does not change your cloud account settings.
 
