@@ -12,9 +12,9 @@ Supported operating systems: Windows, macOS, Linux.
 
 ## Installation
 
-1. install Python. Python 3.10 or later is required. Download Python from the [official website.](https://www.python.org/downloads/)
+1. install Python. Python 3.10 or later is required. Download Python from the [official website](https://www.python.org/downloads/).
 
-2. If your Python version lower than 3.10, you must update Python.
+2. If your Python version is lower than 3.10, you must update Python.
 
 3. Since the guide is prepared for the 1.4.0 version only, we cannot guarantee, that all described commands run correctly in other versions. So, please install CloudBox using the command below:
 
@@ -22,14 +22,14 @@ Supported operating systems: Windows, macOS, Linux.
 pip install cloudbox-cli==1.4.0
 ```
 
-To check whether the installation was successfull, run the command:
+To verify the installation, run the command:
 
 ```bash
 cloudbox --version
 ```
 
 TODO Describe what to do if your version is newer.
-> Question for the developer. What to do if your version is newer then 1.4.0?.
+> Question for the developer. What to do if your version is newer then 1.4.0?
 
 Expected result:
 
@@ -55,7 +55,7 @@ Before uploading files, you need to configure authentication.
 
 Token is stored in the local configuration file `cloudbox upload /home/user/Documents/report.pdf`. It is unencrypted.
 
-2. You can store an API token locally. To do this, run the `cloudbox config --token` command. It does no change a cloud account options.
+2. You can store an API token locally. To do this, run the `cloudbox config --token` command. It does not change your cloud account settings.
 
 > Question for the developer. What does this command do? Is this command really saves the token locally? Looks like user needs to enter it in the CLI interface. 
 
@@ -67,7 +67,7 @@ cloudbox config
 
 After running the last command, the program shows the invitation to input:
 
-```bash
+```text
 Enter your API token:
 ```
 
@@ -93,16 +93,15 @@ There are 3 different risks:
 
 You can dismiss the compromised token and create a new one: CloudBox Dashboard → Settings → API Tokens.
 
-
 4. Expected result after entering the token:
 
-```bash
+```text
 Configuration saved.
 ```
 
 ## Uploading files
 
-CloudBox CLI supports all file types. Maximum file size - 100MB.
+CloudBox CLI supports all file types. Maximum file size - 100 MB.
 
 To upload a file, use the `cloudbox upload` command. For example:
 
@@ -120,17 +119,18 @@ In this example:
 |cloudbox upload ../Documents/report.pdf|File from the `Documents` directory|
 |cloudbox upload /home/user/Documents/report.pdf|File on the absolute path|
 3. If the path includes spaces, put it in quotes, for example:
+
 ```bash
 cloudbox upload "/home/user/My Documents/report.pdf"
 ```
 
-After successfully uploading CLI displays:
+After a successful upload, the CLI displays:
 
-```bash
+```text
 Upload successful: file.txt
 ```
 
-You can see uploaded file in the File section of the CloudBox manage panel.
+You can see the uploaded file in the File section of the CloudBox Dashboard.
 
 ## Troubleshooting
 
@@ -138,12 +138,11 @@ If something doesn't work, try reinstalling the application or contact support.
 
 | Error message | Reason | What you can do to solve the problem |
 |:-|:-:|-:|
-| Invalid token | API token is invalid | Create a new token in the Cloudbox control panel and configure CLI one more time. |
-| File not found |	Specified file does not found | Check the path to the file according the Uploading file section. |
-| File size exceeds 100 MB | Max file size is exceed | Try to compress the file, divide it by parts or chose another file. |
+| Invalid token | API token is invalid | Create a new token in the Cloudbox Dashboard and configure CLI one more time. |
+| File not found |	The specified file was not found | Check the path to the file according the Uploading file section. |
+| File size exceeds 100 MB | The maximum file size has been exceeded | Try to compress the file, divide it by parts or chose another file. |
 | The `Cloudbox` command does not found || Check the path |
 | The Python version is unsupported || Update the Python | 
-
 
 ---
 
@@ -155,4 +154,6 @@ I leave the questions exactly right below the places i didn't understand properl
 
 # Editorial Decisions
 
-- Changed information between
+- Moved information between sections.
+- Made the documentation more specifically according the developer answers..
+- Added a few more questions to developers.
